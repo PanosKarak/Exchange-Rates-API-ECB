@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Exchange Rates Application</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <main>
+  <div class="container">
+    <h1>Daily Exchange Rates</h1>
+
+    <h2>Search a currency on the spot</h2>
+    <p>In case you don't want to search all the list bellow</p>
+
+    <form action="/currency" method="POST" class="currency_form">
+      <input type="text" name="currency" placeholder="Enter a valid currency" required>
+      <button type="submit">Check rates</button>
+    </form>
+
+
+
+<div class = "result">
+
+      <h3>Requested currency exchange rate</h3>
+          <% if (typeof rate !== "undefined") { %>
+        <div class="search-result">
+          <% if (error) { %>
+            <p style="color:red;"><%= error %></p>
+          <% } else { %>
+            <p>
+              <strong>1 EUR → <%= currency %></strong> = <%= rate %>
+            </p>
+          <% } %>
+        </div>
+      <% } %>
+
+  <ul>
+    <h4>All available exchange rates</h4>
+  <% rates.forEach(rate => { %>
+    <li>
+      <%= rate.currency_from %> → <%= rate.currency_to %> : <%= rate.exchange_rate %>
+      (Date: <%= rate.timestamp.toDateString() %>)
+    </li>
+  <% }) %>
+</ul>
+</div>
+
+
+  </main>
+<footer id="footer">
+
+  <p>Copyright Panagiotis Karakoulas © <%= new Date().getFullYear() %></p>
+
+</footer>
+</body>
+</html>
